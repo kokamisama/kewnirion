@@ -1,0 +1,164 @@
+{   
+    
+     "layer": "top",
+    "position": "bottom",
+    "height": 17,
+    "margin": {     // Space around the bar to make it float
+        "left": 10,
+        "right": 10,
+        "top": 0,
+        "bottom": 0
+        },
+    "padding": {               // Add padding inside the bar
+        "left": 4,
+        "right": 4,
+        "top": 0,
+        "bottom": 4
+        },
+    "border-radius": 10,       // Rounded corners
+    "background": "#1E1E2ECC", // Semi-transparent background (adjust transparency as needed)
+    "spacing": 1,
+    "output": ["eDP-1"],
+    "modules-left": ["custom/text",
+    "hyprland/workspaces",
+    "hyprland/window"],
+    "modules-center": ["mpris"],
+    "modules-right": [
+       "idle_inhibitor",
+        "cpu",
+        "memory",
+        "pulseaudio",
+        "pulseaudio#microphone",
+        "battery",
+        "tray",
+        "clock",
+	"custom/power"
+    ],
+    "custom/text": {
+    	"format": " "
+	},
+    "hyprland/workspaces": {
+        "disable-scroll": true,
+        "format": "{icon}",
+        "format-icons": {"1":"1", "2" : "2", "3": "3"},
+        "all-outputs": false,
+        "on-click": "activate",
+        "height": 10
+    },
+   "hyprland/window": {
+        "format": "{}",
+        "rotate": 0,
+        "separate-outputs": true,
+        "rewrite": {
+            "nabe@kokamisama:(.*)": "$1 ",
+            "(.*) — Mozilla Firefox": "$1 󰈹",
+            "(.*)Mozilla Firefox": "Firefox 󰈹",
+            "(.*) - Visual Studio Code": "$1 󰨞",
+            "(.*)Visual Studio Code": "Code 󰨞",
+            "(.*) - Code - OSS": "$1 󰨞",
+            "(.*)Code - OSS": "Code 󰨞",
+            "(.*) — Dolphin": "$1 󰉋",
+            "(.*)Spotify": "Spotify 󰓇",
+            "(.*)Steam": "Steam 󰓓",
+            "(.*) - Discord": "$1  ",
+            "(.*)Netflix": "Netflix 󰝆 ",
+            "(.*) — Google chrome": "$1  ",
+            "(.*)Google chrome": "Google chrome  ",
+            "(.*) — Github": "$1  ",
+            "(.*)Github": "Github ",
+            "(.*)Spotify Free": "Spotify 󰓇",
+            "(.*)Spotify Premiun": "Spotify 󰓇"
+        },
+        "max-length": 50
+    },
+
+    "idle_inhibitor": {
+        "format": "{icon}",
+        "rotate": 0,
+        "format-icons": {
+            "activated": "󰅶 ",
+            "deactivated": "󰛊 "
+        },
+        "tooltip-format-activated":"Caffeine Mode Active",
+        "tooltip-format-deactivated":"Caffeine Mode Inactive",
+	"start-activated": true
+     },
+
+
+     "mpris": {
+       //  "player": "Feishin",
+ 	"format": " {status_icon} {dynamic}",
+    // {artist} - {title}",
+        // {dynamic}",
+        "interval": 1,
+       "dynamic-len": 60,
+       // "max-len": 2,
+	"status-icons": {
+		"playing": "▶",
+		"paused": "",
+		"stopped": ""
+	},
+	"dynamic-order": ["title", "artist"],
+	//"ignored-players": ["firefox"]
+    },
+    "tray": {
+        "icon-size": 15,
+        "spacing": 10
+    },
+    "clock": {
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "format-alt": "{:%Y-%m-%d}"
+    },
+    "cpu": {
+        "format": "✦ {usage}%  ",
+        "tooltip": false
+    },
+    "memory": {
+        "format": "{}%  "
+    },
+    "pulseaudio": {
+        "format": "{volume}% {icon}",
+        "format-bluetooth": "{volume}% {icon}",
+        "format-muted": "",
+        "format-icons": {
+            "headphone": "",
+            "hands-free": "",
+            "headset": "",
+            "phone": "",
+            "portable": "",
+            "car": "",
+            "default": ["", ""]
+        },
+        "scroll-step": 1,
+        "ignored-sinks": ["Easy Effects Sink"]
+    },
+    "pulseaudio#microphone": {
+        "format": "{format_source}",
+        "format-source": "",
+        "format-source-muted": "",
+        "scroll-step": 5,
+        "tooltip": true,
+        "tooltip-format": " at {volume}%"
+    },
+    "battery": {
+        "states": {
+            "warning": 30,
+            "critical": 15
+        },
+        "format": "{capacity}% {icon}",
+        "format-charging": "{capacity}% ",
+        "format-plugged": "{capacity}% ",
+        "format-alt": "{time} {icon}",
+        "format-icons": ["", "", "", "", ""]
+    },
+    "custom/power": {
+        "format": "{} ",
+        "rotate": 0,
+        "exec": "echo ; echo  logout",
+        "on-click": "logoutlaunch.sh 2",
+        "on-click-right": "logoutlaunch.sh 1",
+        "interval" : 86400, // once every day
+        "tooltip": true
+    },
+
+}

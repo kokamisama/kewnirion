@@ -1,0 +1,55 @@
+format = """
+$username\
+$hostname\
+$git_state\
+$git_status\
+$python\
+$character"""
+
+right_format = """
+$cmd_duration\
+$git_branch\
+$directory"""
+
+
+command_timeout = 15
+
+[directory]
+format = "[$path]($style)[ ❮](purple)[  ](cyan)"
+style = "blue"
+
+[character]
+success_symbol = "[ ](cyan) [❯](purple)"
+error_symbol = "[ ](cyan) [❯](red)"
+vimcmd_symbol = "[ ](cyan) [❮](green)"
+
+[git_branch]
+format = "[✦ ](red)[$branch]($style) [나베](purple)"
+style = "bright-black"
+
+
+[git_status]
+disabled = true
+format = "[[(*$conflicted$untracked$modified$staged$renamed$deleted)](218) ($ahead_behind$stashed)]($style)"
+style = "cyan"
+conflicted = "​"
+untracked = "​"
+modified = "​"
+staged = "​"
+renamed = "​"
+deleted = "​"
+stashed = "≡"
+
+[git_state]
+format = '\([$state( $progress_current/$progress_total)]($style)\) '
+style = "bright-black"
+
+[cmd_duration]
+format = "[$duration]($style) "
+style = "yellow"
+
+[python]
+format = "[$virtualenv]($style) "
+style = "bright-black"
+
+
